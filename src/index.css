@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design Tokens ─────────────────────────────────────────
+   Para cambiar toda la paleta, editá solo estas variables.
+──────────────────────────────────────────────────────────── */
+:root {
+  --color-primary:   #6366F1;
+  --color-secondary: #8B5CF6;
+  --color-accent:    #EC4899;
+  --color-dark:      #0F0F1A;
+  --color-bg:        #F8F7FF;
+  --color-surface:   #FFFFFF;
+  --color-border:    #F1F0F9;
+  --color-text:      #0F0F1A;
+  --color-muted:     #6B7280;
+
+  --grad-cta:  linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  --grad-hero: linear-gradient(135deg, var(--color-secondary), var(--color-accent));
+  --grad-card: linear-gradient(135deg, #6366F110, #EC489910);
+}
+
+/* ─── Dark Mode ──────────────────────────────────────────── */
+.dark {
+  --color-dark:    #F0EFFE;
+  --color-bg:      #0A0A12;
+  --color-surface: #13131F;
+  --color-border:  #1E1E30;
+  --color-text:    #F0EFFE;
+  --color-muted:   #9CA3AF;
+  --grad-card:     linear-gradient(135deg, #6366F118, #EC489918);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+@layer components {
+  /* Botón primario reutilizable */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-full text-white font-semibold text-sm transition-all duration-200;
+    background: var(--grad-cta);
+    box-shadow: 0 4px 20px rgba(99,102,241,0.35);
+  }
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 28px rgba(99,102,241,0.45);
+  }
+  .btn-primary:active { transform: translateY(0); }
+
+  /* Botón outline */
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm border transition-all duration-200;
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+  .btn-outline:hover {
+    background: var(--color-primary);
+    color: white;
+  }
+
+  /* Card base */
+  .card {
+    @apply rounded-2xl p-6 border;
+    background: var(--color-surface);
+    border-color: var(--color-border);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .card:hover {
+    box-shadow: 0 12px 40px rgba(99,102,241,0.12);
+    transform: translateY(-2px);
+  }
+
+  /* Badge pill */
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium;
+    background: linear-gradient(135deg, #6366F115, #EC489915);
+    border: 1px solid #6366F130;
+    color: var(--color-primary);
+  }
+
+  /* Section label */
+  .section-label {
+    @apply text-xs font-semibold uppercase tracking-widest;
+    color: var(--color-primary);
+  }
+
+  /* Surface bg (replaces bg-white in dark mode) */
+  .surface {
+    background: var(--color-surface);
+  }
+}
